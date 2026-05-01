@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My AI Learning Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy-mid: #162032;
+      --navy-light: #1e2f44;
+      --gold: #c9a84c;
+      --gold-light: #e2c078;
+      --cream: #f5f0e8;
+      --cream-dim: #c8c0b0;
+      --white: #ffffff;
+      --card-bg: #162032;
+      --border: rgba(201, 168, 76, 0.2);
+      --radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(13, 27, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--cream-dim);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-bio {
+      font-size: 1rem;
+      color: var(--cream-dim);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
+    .tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .stat-card:hover { border-color: var(--gold); transform: translateX(4px); }
+    .stat-card:nth-child(2) { animation-delay: 0.1s; }
+    .stat-card:nth-child(3) { animation-delay: 0.2s; }
+    .stat-card:nth-child(4) { animation-delay: 0.3s; }
+
+    .stat-icon {
+      font-size: 1.6rem;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(201,168,76,0.1);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+
+    .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+    .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--white); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 3rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+
+    .section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--white);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--navy-mid); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color 0.25s, transform 0.25s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.3s ease;
+    }
+    .project-card:hover::after { height: 100%; }
+    .project-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+    .project-chip {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.08);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+
+    .project-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--cream-dim);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      margin-top: auto;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.7rem; }
+
+    /* ── ARTICLES ── */
+    .articles-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .article-row {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .article-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.4rem 2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      user-select: none;
+    }
+    .article-header:hover { background: rgba(201,168,76,0.05); }
+
+    .article-week {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--gold);
+      min-width: 60px;
+    }
+
+    .article-title {
+      font-size: 1rem;
+      color: var(--white);
+      font-weight: 400;
+      flex: 1;
+    }
+
+    .article-toggle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1rem;
+      transition: transform 0.3s, background 0.2s;
+      flex-shrink: 0;
+    }
+    .article-row.open .article-toggle { transform: rotate(45deg); background: var(--gold); color: var(--navy); }
+
+    .article-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 2rem;
+    }
+    .article-row.open .article-body { max-height: 600px; padding: 0 2rem 2rem; }
+
+    .article-summary { font-size: 0.9rem; color: var(--cream-dim); margin-bottom: 1.2rem; line-height: 1.8; }
+
+    .article-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+
+    /* ── BOOK REVIEW ── */
+    #book { background: var(--navy-mid); }
+
+    .book-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .book-cover {
+      background: linear-gradient(135deg, #1a2e45, #0d1b2a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      aspect-ratio: 2/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(201,168,76,0.03) 10px,
+        rgba(201,168,76,0.03) 20px
+      );
+    }
+
+    .book-cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+      position: relative;
+    }
+    .book-cover-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      position: relative;
+    }
+    .book-icon { font-size: 2.5rem; margin-bottom: 1rem; position: relative; }
+
+    .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 1rem; }
+
+    .book-content { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .book-meta {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meta-label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .meta-value { font-size: 0.92rem; color: var(--cream); }
+
+    .review-section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .review-text { font-size: 0.92rem; color: var(--cream-dim); line-height: 1.85; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-text { font-size: 0.92rem; color: var(--cream-dim); line-height: 1.8; margin-bottom: 2rem; }
+
+    .connect-links { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    .connect-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.3rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--cream);
+      font-size: 0.9rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .connect-item:hover { border-color: var(--gold); transform: translateX(4px); }
+    .connect-icon { font-size: 1.2rem; width: 36px; text-align: center; }
+    .connect-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--cream-dim);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .book-layout { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Portfolio</a>
+    <ul class="nav-links">
+      <li><a href="#intro">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#articles">Articles</a></li>
+      <li><a href="#book">Book Review</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="intro">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow">AI Learning Portfolio · Spring 2025</p>
+        <h1 class="hero-title">Your <em>Name</em><br>Here</h1>
+        <p class="hero-bio">
+          [Your major] student exploring the intersection of artificial intelligence and [your field].
+          This portfolio documents a semester of deep learning, critical reflection, and hands-on
+          projects in emerging AI technologies.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">AI Tools</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">[Your Major]</span>
+        </div>
+        <a href="#contact" class="hero-cta">Connect with me →</a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="stat-card">
+          <div class="stat-icon">📰</div>
+          <div>
+            <div class="stat-label">Article Summaries</div>
+            <div class="stat-value">12 Weeks of AI Reading</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🛠️</div>
+          <div>
+            <div class="stat-label">Projects Completed</div>
+            <div class="stat-value">6 Hands-On Projects</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📖</div>
+          <div>
+            <div class="stat-label">Book Review</div>
+            <div class="stat-value">In-Depth Analysis</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🤖</div>
+          <div>
+            <div class="stat-label">Tools Explored</div>
+            <div class="stat-value">ChatGPT, Gemini & More</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-num">01.</span>
+        <h2 class="section-title">Semester Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card fade-up">
+          <span class="project-chip">LLM Evaluation</span>
+          <h3 class="project-name">Evaluating Large Language Models</h3>
+          <p class="project-desc">
+            A comparative analysis of multiple LLMs including ChatGPT, Gemini, and Claude.
+            Evaluated accuracy, reasoning, tone, and use-case fit across structured prompts.
+          </p>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+
+        <div class="project-card fade-up">
+          <span class="project-chip">GPT Creation</span>
+          <h3 class="project-name">Custom GPT Development</h3>
+          <p class="project-desc">
+            Designed and deployed a custom GPT with tailored instructions, persona, and
+            knowledge base for a specific professional or educational use case.
+          </p>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+
+        <div class="project-card fade-up">
+          <span class="project-chip">AI Tools</span>
+          <h3 class="project-name">AI Tools Exploration</h3>
+          <p class="project-desc">
+            Hands-on exploration of cutting-edge AI tools across writing, image generation,
+            productivity, and research categories with documented use cases.
+          </p>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+
+        <div class="project-card fade-up">
+          <span class="project-chip">Book Review</span>
+          <h3 class="project-name">AI Literature Review</h3>
+          <p class="project-desc">
+            Critical analysis of a key AI text, connecting themes from the book to current
+            events, course concepts, and personal professional development.
+          </p>
+          <a href="#book" class="project-link">Read Review →</a>
+        </div>
+
+        <div class="project-card fade-up">
+          <span class="project-chip">Final Project</span>
+          <h3 class="project-name">Capstone: [Your Title]</h3>
+          <p class="project-desc">
+            [Describe your final project here — what problem it addresses, what tools or methods
+            you used, and what you discovered through the process.]
+          </p>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+
+        <div class="project-card fade-up">
+          <span class="project-chip">Coursework</span>
+          <h3 class="project-name">Additional Coursework</h3>
+          <p class="project-desc">
+            Supporting assignments, reflections, and exercises completed throughout the semester
+            that contributed to a growing understanding of AI's societal impact.
+          </p>
+          <a href="#" class="project-link">View Work →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEKLY ARTICLES -->
+  <section id="articles">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-num">02.</span>
+        <h2 class="section-title">Weekly AI Article Summaries</h2>
+      </div>
+
+      <div class="articles-list">
+
+        <!-- WEEK 1 -->
+        <div class="article-row">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-week">W1</span>
+            <span class="article-title">[Article Title] — [Publication]</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p class="article-summary">
+              [Write your summary here. What was the article about? What were the key arguments?
+              Why does it matter? What did you personally take away from reading it this week?
+              Aim for 3–5 sentences that show genuine engagement with the material.]
+            </p>
+            <div class="article-actions">
+              <a href="#" class="btn-outline">📊 View Presentation</a>
+              <a href="#" class="btn-outline">🔗 Interactive Element</a>
+              <a href="#" class="btn-outline">📄 Read Article</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 2 -->
+        <div class="article-row">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-week">W2</span>
+            <span class="article-title">[Article Title] — [Publication]</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p class="article-summary">
+              [Write your summary here. What was the article about? What were the key arguments?
+              Why does it matter? What did you personally take away from reading it this week?]
+            </p>
+            <div class="article-actions">
+              <a href="#" class="btn-outline">📊 View Presentation</a>
+              <a href="#" class="btn-outline">🔗 Interactive Element</a>
+              <a href="#" class="btn-outline">📄 Read Article</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 3 -->
+        <div class="article-row">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-week">W3</span>
+            <span class="article-title">[Article Title] — [Publication]</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p class="article-summary">
+              [Write your summary here. What was the article about? What were the key arguments?
+              Why does it matter? What did you personally take away from reading it this week?]
+            </p>
+            <div class="article-actions">
+              <a href="#" class="btn-outline">📊 View Presentation</a>
+              <a href="#" class="btn-outline">🔗 Interactive Element</a>
+              <a href="#" class="btn-outline">📄 Read Article</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 4 -->
+        <div class="article-row">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-week">W4</span>
+            <span class="article-title">[Article Title] — [Publication]</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p class="article-summary">
+              [Write your summary here. What was the article about? What were the key arguments?
+              Why does it matter? What did you personally take away from reading it this week?]
+            </p>
+            <div class="article-actions">
+              <a href="#" class="btn-outline">📊 View Presentation</a>
+              <a href="#" class="btn-outline">🔗 Interactive Element</a>
+              <a href="#" class="btn-outline">📄 Read Article</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 5 -->
+        <div class="article-row">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-week">W5</span>
+            <span class="article-title">[Article Title] — [Publication]</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p class="article-summary">
+              [Write your summary here.]
+            </p>
+            <div class="article-actions">
+              <a href="#" class="btn-outline">📊 View Presentation</a>
+              <a href="#" class="btn-outline">🔗 Interactive Element</a>
+              <a href="#" class="btn-outline">📄 Read Article</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 6 -->
+        <div class="article-row">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-week">W6</span>
+            <span class="article-title">[Article Title] — [Publication]</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p class="article-summary">
+              [Write your summary here.]
+            </p>
+            <div class="article-actions">
+              <a href="#" class="btn-outline">📊 View Presentation</a>
+              <a href="#" class="btn-outline">🔗 Interactive Element</a>
+              <a href="#" class="btn-outline">📄 Read Article</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.articles-list -->
+    </div>
+  </section>
+
+  <!-- BOOK REVIEW -->
+  <section id="book">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-num">03.</span>
+        <h2 class="section-title">Book Review</h2>
+      </div>
+
+      <div class="book-layout fade-up">
+        <div>
+          <div class="book-cover">
+            <div class="book-icon">📘</div>
+            <div class="book-cover-title">[Book Title]</div>
+            <div class="book-cover-author">[Author Name]</div>
+          </div>
+          <div class="stars" style="text-align:center; margin-top:1rem;">★★★★☆</div>
+        </div>
+
+        <div class="book-content">
+          <div class="book-meta">
+            <div class="meta-item">
+              <span class="meta-label">Author</span>
+              <span class="meta-value">[Author Name]</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Published</span>
+              <span class="meta-value">[Year]</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Genre</span>
+              <span class="meta-value">[Nonfiction / AI / Tech]</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">My Rating</span>
+              <span class="meta-value">4 / 5</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="review-section-title">Overview</div>
+            <p class="review-text">
+              [Provide a brief, spoiler-light overview of what the book is about. What is the
+              central argument or story? Who is the intended audience? Set the stage for your
+              review in 3–4 sentences.]
+            </p>
+          </div>
+
+          <div>
+            <div class="review-section-title">Key Takeaways</div>
+            <p class="review-text">
+              [What were the most important ideas, arguments, or revelations from this book?
+              How did it change or challenge your thinking about AI? Connect it to something
+              you learned in class or observed in the world.]
+            </p>
+          </div>
+
+          <div>
+            <div class="review-section-title">Critical Reflection</div>
+            <p class="review-text">
+              [What did the book do well? Where did it fall short? Do you agree with the
+              author's perspective? Why or why not? This is your chance to demonstrate
+              genuine critical thinking beyond just summarizing.]
+            </p>
+          </div>
+
+          <div style="margin-top:0.5rem;">
+            <a href="#" class="hero-cta" style="display:inline-flex;">View Full Review →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background: var(--navy-mid);">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-num">04.</span>
+        <h2 class="section-title">Connect</h2>
+      </div>
+
+      <div class="contact-grid fade-up">
+        <div>
+          <p class="contact-intro">Let's talk AI, learning, and what comes next.</p>
+          <p class="contact-text">
+            I'm currently a student at [Your University] studying [Your Major].
+            I'm always open to connecting with fellow learners, professionals in the AI space,
+            and anyone curious about the future of technology. Feel free to reach out!
+          </p>
+          <div class="hero-tags">
+            <span class="tag">Open to Internships</span>
+            <span class="tag">Research Interested</span>
+            <span class="tag">Collaborations</span>
+          </div>
+        </div>
+
+        <div class="connect-links">
+          <a href="mailto:youremail@example.com" class="connect-item">
+            <span class="connect-icon">✉️</span>
+            <span>
+              <span class="connect-label">Email</span>
+              youremail@example.com
+            </span>
+          </a>
+          <a href="https://linkedin.com/in/yourprofile" class="connect-item" target="_blank">
+            <span class="connect-icon">💼</span>
+            <span>
+              <span class="connect-label">LinkedIn</span>
+              linkedin.com/in/yourprofile
+            </span>
+          </a>
+          <a href="https://github.com/yourusername" class="connect-item" target="_blank">
+            <span class="connect-icon">🐙</span>
+            <span>
+              <span class="connect-label">GitHub</span>
+              github.com/yourusername
+            </span>
+          </a>
+          <a href="#" class="connect-item">
+            <span class="connect-icon">🏫</span>
+            <span>
+              <span class="connect-label">Institution</span>
+              [Your University] · Class of [Year]
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 [Your Name] · AI Learning Portfolio</span>
+    <span style="color: var(--gold);">Built for [Course Name]</span>
+  </footer>
+
+  <script>
+    // Accordion toggle
+    function toggleArticle(header) {
+      const row = header.closest('.article-row');
+      const isOpen = row.classList.contains('open');
+      document.querySelectorAll('.article-row.open').forEach(r => r.classList.remove('open'));
+      if (!isOpen) row.classList.add('open');
+    }
+
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Stagger project cards
+    document.querySelectorAll('.project-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 60}ms`;
+    });
+  </script>
+</body>
+</html>
